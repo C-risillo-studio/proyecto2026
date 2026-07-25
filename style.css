@@ -470,9 +470,9 @@ h2{
 
     width:100%;
 
-    height:360px;
+    height:auto;
 
-    object-fit:cover;
+    display:block;
 
 }
 
@@ -551,7 +551,7 @@ h2{
 
     transition:.30s;
 
-    magin-top:auto;
+    margin-top:auto;
 }
 
 .boton-secundario:hover{
@@ -1160,41 +1160,56 @@ margin-bottom:16px;
 
     /* Hero principal */
 
-    .hero-contenido,
-    .hero-expediente-contenido{
-        flex-direction:column;
-        text-align:center;
-    }
+.hero-contenido{
+    display:block;
+    text-align:center;
+}
 
-    .hero-texto,
-    .hero-expediente-texto{
-        order:2;
-        max-width:100%;
-    }
+.hero-expediente-contenido{
+    flex-direction:column;
+    text-align:center;
+}
 
-    .hero-imagen,
-    .hero-expediente-libro{
-        order:1;
-    }
+.hero-imagen{
+    display:none;
+}
 
-    .hero-imagen img,
-    .hero-expediente-libro img{
-        max-width:280px;
-        margin:auto;
-    }
+.hero-expediente-libro{
+    display:none;
+}
 
-    .hero-texto h1,
-    .hero-expediente h1{
-        font-size:3rem;
-        line-height:1.1;
-    }
+.hero-expediente{
+    min-height:auto;
+    padding:40px 0 20px;
+}
 
-    .descripcion,
-    .frase-expediente{
-        max-width:100%;
-    }
+.hero-texto,
+.hero-expediente-texto{
+    order:1;
+    max-width:100%;
+}
 
-    /* Botón volver */
+.hero-imagen,
+.hero-expediente-libro{
+    order:1;
+}
+
+.hero-imagen img,
+.hero-expediente-libro img{
+    max-width:280px;
+    margin:auto;
+}
+
+.hero-texto h1,
+.hero-expediente h1{
+    font-size:3rem;
+    line-height:1.1;
+}
+
+.descripcion,
+.frase-expediente{
+    max-width:100%;
+}
 
     .volver-expediente{
         top:135px;
@@ -1243,4 +1258,4 @@ margin-bottom:16px;
         font-size:2.2rem;
 
    }
-   }
+   
