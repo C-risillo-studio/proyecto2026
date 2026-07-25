@@ -1129,3 +1129,21 @@ margin-bottom:16px;
     background:var(--color-principal);
 
 }
+/* ===========================
+   VERSIÓN MÓVIL
+=========================== */
+
+@media (max-width: 768px) {
+
+    .catalogo-grid{
+        grid-template-columns: 1fr;
+        gap:40px;
+    }
+
+    .expediente-card{
+        max-width:380px;
+        width:100%;
+        margin:0 auto;
+    }
+
+}
