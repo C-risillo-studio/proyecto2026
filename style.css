@@ -1,0 +1,1131 @@
+/*=========================================================
+                CRISILLO STUDIO
+              STYLE.CSS OFICIAL v2
+=========================================================*/
+
+
+/*==========================
+        VARIABLES
+==========================*/
+
+:root{
+
+    --color-fondo:#FCFBF8;
+    --color-blanco:#FFFFFF;
+
+    --color-principal:#4CB8B5;
+    --color-principal-hover:#39A5A2;
+
+    --color-texto:#2D2D2D;
+    --color-secundario:#666666;
+
+    --color-borde:#E8ECEC;
+
+    --sombra:0 12px 35px rgba(0,0,0,.08);
+
+    --radio:22px;
+
+}
+
+
+
+/*==========================
+        RESET
+==========================*/
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:var(--color-fondo);
+
+    color:var(--color-texto);
+
+    font-family:'Inter',sans-serif;
+
+    line-height:1.7;
+
+}
+
+img{
+
+    display:block;
+
+    max-width:100%;
+
+}
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+ul{
+
+    list-style:none;
+
+}
+
+.contenedor{
+
+    width:min(1180px,92%);
+
+    margin:auto;
+
+}
+
+
+
+/*==========================
+      TIPOGRAFÍA
+==========================*/
+
+h1,
+h2,
+h3,
+h4{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-weight:600;
+
+}
+
+p{
+
+    color:var(--color-secundario);
+
+}
+/*==========================
+          HEADER
+==========================*/
+
+header{
+
+    background:var(--color-blanco);
+    border-bottom:1px solid var(--color-borde);
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:1000;
+
+}
+body{
+
+    background:var(--color-fondo);
+    color:var(--color-texto);
+    font-family:'Inter',sans-serif;
+    line-height:1.7;
+
+    padding-top:100px;
+}
+header .contenedor{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:22px 0;
+
+    gap:70px;
+
+}
+.logo{
+
+    flex-shrink:0;
+
+}
+
+nav{
+
+    margin-left:auto;
+
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+}
+
+.logo img{
+
+    width:350px;
+
+    height:auto;
+
+    display:block;
+
+    transition:.3s;
+
+}
+
+nav ul{
+
+    display:flex;
+
+    gap:34px;
+
+    align-items:center;
+
+}
+
+nav a{
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    color:var(--color-texto);
+
+    transition:.25s;
+
+    position:relative;
+
+}
+
+nav a:hover{
+
+    color:var(--color-principal);
+
+}
+
+nav a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0;
+
+    height:2px;
+
+    background:var(--color-principal);
+
+    transition:.3s;
+
+}
+
+nav a:hover::after{
+
+    width:100%;
+
+}
+/*==========================
+            HERO
+==========================*/
+
+.hero{
+
+    padding:70px 0 100px;
+
+}
+
+.hero-contenido{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:80px;
+
+}
+
+.hero-texto{
+
+    flex:1;
+
+}
+
+.hero-imagen{
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+.hero-imagen img{
+
+    width:100%;
+
+    max-width:520px;
+
+    border-radius:18px;
+
+    filter:drop-shadow(0 28px 50px rgba(0,0,0,.15));
+
+}
+
+.subtitulo{
+
+    color:var(--color-principal);
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:2px;
+
+    margin-bottom:18px;
+
+    font-size:.9rem;
+
+}
+
+.hero-texto h1{
+
+    font-size:4.4rem;
+
+    line-height:1;
+
+    margin-bottom:38px;
+
+    color:var(--color-texto);
+
+}
+
+.descripcion{
+
+    max-width:500px;
+
+    font-size:1.15rem;
+
+    line-height:1.8;
+
+    margin-bottom:42px;
+
+}
+
+/*==========================
+      BOTÓN PRINCIPAL
+==========================*/
+
+.boton-principal{
+
+    display:inline-block;
+
+    background:var(--color-principal);
+
+    color:var(--color-blanco);
+
+    padding:16px 34px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+    box-shadow:var(--sombra);
+
+}
+
+.boton-principal:hover{
+
+    background:var(--color-principal-hover);
+
+    transform:translateY(-3px);
+
+}
+
+
+
+/*==========================
+     AJUSTES HERO
+==========================*/
+
+.hero-texto{
+
+    max-width:560px;
+
+}
+
+.hero-texto p{
+
+    margin-bottom:22px;
+
+}
+
+.hero-texto h1{
+
+    margin-top:8px;
+
+}
+
+.hero-imagen{
+
+    position:relative;
+
+}
+
+.hero-imagen img{
+
+    border-radius:18px;
+
+}
+
+
+
+/*==========================
+   ESPACIADO GENERAL
+==========================*/
+
+section{
+
+    padding:90px 0;
+
+}
+
+h2{
+
+    font-size:2.8rem;
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+.texto-centro{
+
+    max-width:760px;
+
+    margin:0 auto 60px;
+
+    text-align:center;
+
+}
+/*==========================
+        CATÁLOGO
+==========================*/
+
+.tarjetas-catalogo{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:32px;
+
+    margin-top:55px;
+
+}
+
+.tarjeta-libro{
+
+    background:var(--color-blanco);
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:var(--sombra);
+
+    transition:.30s;
+
+    border:1px solid var(--color-borde);
+
+}
+
+.tarjeta-libro:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.tarjeta-libro img{
+
+    width:100%;
+
+    height:360px;
+
+    object-fit:cover;
+
+}
+
+.contenido-tarjeta{
+
+    padding:8px 22px 22px;
+
+    display:flex;
+    flex-direction:column;
+    height:260px;
+
+}
+.coleccion{
+
+    display:inline-block;
+
+    background:#EAF8F7;
+
+    color:var(--color-principal);
+
+    font-size:.82rem;
+
+    font-weight:700;
+
+    padding:7px 14px;
+
+    border-radius:30px;
+
+    margin-bottom:18px;
+
+}
+
+.contenido-tarjeta h3{
+    font-size:.95rem;
+    color:#666;
+    font-weight:500;
+    margin-bottom:6px;
+}
+
+.contenido-tarjeta h4{
+    font-size:1.25rem;
+    color:var(--color-principal);
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:14px;
+}
+
+.contenido-tarjeta p{
+
+    font-size:1.15rem;
+
+    color:var(--color-texto);
+
+    line-height:1.45;
+
+    margin-bottom:28px;
+
+}
+.boton-secundario{
+
+    display:inline-block;
+
+    width:100%;
+
+    text-align:center;
+
+    padding:10px 22px;
+
+    border:2px solid var(--color-principal);
+
+    color:var(--color-principal);
+
+    border-radius:40px;
+
+    font-weight:600;
+
+    transition:.30s;
+
+    magin-top:auto;
+}
+
+.boton-secundario:hover{
+
+    background:var(--color-principal);
+
+    color:white;
+
+}
+/*==========================
+          FOOTER
+==========================*/
+
+footer{
+
+    background:#ffffff;
+
+    border-top:1px solid var(--color-borde);
+
+    padding:60px 0 35px;
+
+    text-align:center;
+
+}
+
+.logo-footer{
+
+    width:240px;
+
+    margin:0 auto 20px;
+
+}
+
+.frase-footer{
+
+    font-size:1rem;
+
+    margin-bottom:30px;
+
+}
+
+.footer-nav{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:35px;
+
+    margin-bottom:30px;
+
+}
+
+.footer-nav a{
+
+    font-weight:500;
+
+    transition:.3s;
+
+}
+
+.footer-nav a:hover{
+
+    color:var(--color-principal);
+
+}
+
+.copyright{
+
+    font-size:.9rem;
+
+    color:var(--color-secundario);
+
+}
+/*==========================
+          NOTICIAS
+==========================*/
+
+.noticias{
+
+    background:#F8F8F6;
+
+}
+
+.timeline{
+    max-width:850px;
+    margin:60px auto 0;
+}
+
+.noticia{
+
+    background:#ffffff;
+
+    border:1px solid #EEF1F1;
+
+    border-radius:12px;
+
+    padding:34px 36px;
+
+    margin-bottom:36px;
+
+    box-shadow:0 6px 18px rgba(0,0,0,.04);
+
+    transition:.25s;
+
+}
+
+.fecha{
+
+    color:var(--color-principal);
+
+    font-weight:600;
+
+    margin-bottom:12px;
+
+}
+
+.noticia h3{
+
+    font-size:2.15rem;
+line-height:1.2;
+margin-bottom:16px;
+}
+
+.noticia p{
+
+    margin-bottom:0;
+
+}
+/*=====================================
+        HERO EXPEDIENTE
+=====================================*/
+
+.hero-expediente{
+
+    min-height:calc(100vh - 120px);
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.hero-expediente-contenido{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:50px;
+
+}
+
+.hero-expediente-texto{
+
+    flex:1;
+
+}
+
+.hero-expediente-libro{
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+.hero-expediente-libro img{
+
+    width:100%;
+
+    max-width:520px;
+
+    filter:drop-shadow(0 28px 45px rgba(0,0,0,.18));
+
+}
+
+.volver-expediente{
+
+    position:fixed;
+
+    top:120px;
+    left:30px;
+
+    display:inline-block;
+
+    padding:10px 18px;
+
+    background:var(--color-blanco);
+
+    border:1px solid var(--color-borde);
+
+    border-radius:30px;
+
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+
+    color:var(--color-principal);
+
+    font-weight:600;
+
+    font-size:.95rem;
+
+    text-decoration:none;
+
+    z-index:1100;
+
+    transition:.25s;
+
+}
+
+.volver-expediente:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 10px 22px rgba(0,0,0,.12);
+
+}
+
+.numero-expediente{
+
+    color:var(--color-principal);
+
+    text-transform:uppercase;
+
+    letter-spacing:2px;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+
+}
+
+.hero-expediente h1{
+
+    font-size:4.8rem;
+
+    line-height:1;
+
+    margin-bottom:30px;
+
+}
+
+.frase-expediente{
+
+    font-size:1.2rem;
+
+    max-width:500px;
+
+    margin-bottom:30px;
+
+}
+
+.coleccion-expediente{
+
+    font-weight:600;
+
+    color:#666;
+
+}
+/*=====================================
+      RESUMEN DEL CASO
+=====================================*/
+
+.resumen-expediente{
+
+    padding:120px 0;
+
+}
+
+.resumen-contenido{
+
+    max-width:760px;
+
+    margin:auto;
+
+}
+
+.titulo-seccion{
+
+    color:var(--color-principal);
+
+    text-transform:uppercase;
+
+    letter-spacing:2px;
+
+    font-size:.9rem;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+
+}
+
+.resumen-expediente h2{
+
+    font-size:2.8rem;
+
+    margin-bottom:35px;
+
+    line-height:1.15;
+
+}
+
+.resumen-expediente p{
+
+    font-size:1.15rem;
+
+    line-height:1.9;
+
+    margin-bottom:25px;
+
+}
+/*=====================================
+      ESTA EDICIÓN INCLUYE
+=====================================*/
+
+.incluye-expediente{
+
+    padding:90px 0;
+
+}
+
+.extras-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:35px;
+
+    margin-top:35px;
+
+}
+
+.extra-card{
+
+    background:#fff;
+
+    border:1px solid #e7e7e7;
+
+    border-radius:16px;
+
+    padding:35px;
+
+    transition:.25s;
+
+}
+
+.extra-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+
+}
+
+.extra-card h3{
+
+    font-size:1.45rem;
+
+    margin-bottom:18px;
+
+}
+
+.extra-card p{
+
+    line-height:1.8;
+
+    color:#555;
+
+}
+/*=====================================
+        FICHA EDITORIAL
+======================================*/
+
+.ficha-editorial{
+
+    padding:35px 0 90px;
+
+    background:#fff;
+
+}
+
+.ficha-editorial .contenedor{
+
+    max-width:900px;
+
+}
+
+.ficha-editorial h2{
+
+    font-size:3rem;
+
+    text-align:center;
+
+    margin-bottom:45px;
+
+    color:var(--color-texto);
+
+}
+
+.ficha-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:24px 28px;
+
+}
+
+.dato-editorial{
+
+    border-bottom:1px solid #e6e6e6;
+
+    padding-bottom:18px;
+
+}
+
+.etiqueta{
+
+    font-size:.82rem;
+
+    text-transform:uppercase;
+
+    letter-spacing:2px;
+
+    color:#8a8a8a;
+
+    margin-bottom:8px;
+
+}
+
+.valor{
+
+    font-size:1.2rem;
+
+    color:#222;
+
+    margin:0;
+
+}
+
+/*=====================================
+        CURIOSIDADES
+======================================*/
+
+.curiosidades-expediente{
+
+    padding:90px 0;
+
+    background:#F8F8F6;
+
+}
+
+.curiosidades-expediente h2{
+
+    margin-bottom:55px;
+
+}
+
+.curiosidades-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:30px;
+
+    margin-top:35px;
+
+}
+
+.curiosidad{
+
+    background:#fff;
+
+    border:1px solid #e8ecec;
+
+    border-radius:16px;
+
+    padding:32px;
+
+    transition:.25s;
+
+}
+
+.curiosidad:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+
+}
+
+.curiosidad span{
+
+    display:inline-block;
+
+    color:var(--color-principal);
+
+    font-size:.85rem;
+
+    font-weight:700;
+
+    letter-spacing:2px;
+
+    margin-bottom:18px;
+
+}
+
+.curiosidad h3{
+
+    font-size:1.6rem;
+
+    margin-bottom:15px;
+
+}
+
+.curiosidad p{
+
+    line-height:1.8;
+
+    color:#555;
+
+}
+/*=====================================
+            COMPRA
+======================================*/
+
+.compra-expediente{
+
+    padding:110px 0;
+
+    text-align:center;
+
+}
+
+.compra-expediente h2{
+
+    max-width:700px;
+
+    margin:0 auto 30px;
+
+}
+
+.texto-compra{
+
+    max-width:650px;
+
+    margin:0 auto 45px;
+
+    font-size:1.15rem;
+
+    line-height:1.8;
+
+}
+
+.boton-deshabilitado{
+
+    cursor:default;
+
+    opacity:.9;
+
+}
+
+.boton-deshabilitado:hover{
+
+    transform:none;
+
+    background:var(--color-principal);
+
+}
