@@ -1133,17 +1133,19 @@ margin-bottom:16px;
    VERSIÓN MÓVIL
 =========================== */
 
-@media (max-width: 768px) {
+@media (max-width:768px){
 
-    .catalogo-grid{
-        grid-template-columns: 1fr;
-        gap:40px;
+    .tarjetas-catalogo{
+        grid-template-columns:1fr;
+        gap:35px;
     }
 
-    .expediente-card{
+    .tarjeta-libro{
         max-width:380px;
         width:100%;
         margin:0 auto;
     }
+
+}
 
 }
