@@ -1129,23 +1129,119 @@ margin-bottom:16px;
     background:var(--color-principal);
 
 }
+
 /* ===========================
    VERSIÓN MÓVIL
 =========================== */
 
 @media (max-width:768px){
 
+    /* Header */
+
+    header .contenedor{
+        flex-direction:column;
+        gap:15px;
+        padding:15px 0;
+    }
+
+    .logo img{
+        width:240px;
+    }
+
+    nav ul{
+        gap:18px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    body{
+        padding-top:170px;
+    }
+
+    /* Hero principal */
+
+    .hero-contenido,
+    .hero-expediente-contenido{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-texto,
+    .hero-expediente-texto{
+        order:2;
+        max-width:100%;
+    }
+
+    .hero-imagen,
+    .hero-expediente-libro{
+        order:1;
+    }
+
+    .hero-imagen img,
+    .hero-expediente-libro img{
+        max-width:280px;
+        margin:auto;
+    }
+
+    .hero-texto h1,
+    .hero-expediente h1{
+        font-size:3rem;
+        line-height:1.1;
+    }
+
+    .descripcion,
+    .frase-expediente{
+        max-width:100%;
+    }
+
+    /* Botón volver */
+
+    .volver-expediente{
+        top:135px;
+        left:15px;
+        font-size:.85rem;
+        padding:8px 15px;
+    }
+
+    /* Catálogo */
+
     .tarjetas-catalogo{
         grid-template-columns:1fr;
-        gap:35px;
+        gap:30px;
     }
 
     .tarjeta-libro{
         max-width:380px;
-        width:100%;
-        margin:0 auto;
+        margin:auto;
+    }
+
+    /* Ficha editorial */
+
+    .ficha-grid{
+        grid-template-columns:1fr;
+    }
+
+    /* Esta edición incluye */
+
+    .extras-grid{
+        grid-template-columns:1fr;
+    }
+
+    /* Curiosidades */
+
+    .curiosidades-grid{
+        grid-template-columns:1fr;
+    }
+
+    /* Espaciado */
+
+    section{
+        padding:60px 0;
+    }
+
+    h2{
+        font-size:2.2rem;
     }
 
 }
-
 }
