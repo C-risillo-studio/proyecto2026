@@ -1146,15 +1146,21 @@ margin-bottom:16px;
         width:240px;
     }
 
-    nav ul{
-        gap:18px;
-        flex-wrap:wrap;
-        justify-content:center;
-    }
+  
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 18px;
+}
 
-    body{
-        padding-top:170px;
-    }
+nav ul li {
+    white-space: nowrap;
+}
 
     /* Hero principal */
 
@@ -1465,6 +1471,13 @@ html {
 /* Ajustar botón volver al catálogo en la galería Harry Potter */
 @media (max-width: 768px) {
     body:has(.galeria-caso) .volver-expediente {
+        top: 190px !important;
+    }
+}
+
+/* Posición del botón volver en los expedientes */
+@media (max-width:768px) {
+    body:has(.hero-expediente) .volver-expediente {
         top: 190px !important;
     }
 }
