@@ -1254,8 +1254,212 @@ margin-bottom:16px;
         padding:60px 0;
     }
 
-    h2{
+      h2{
         font-size:2.2rem;
+    }
 
-   }
+}
+
    
+/* APARTADO ESPECIAL HARRY POTTER */
+
+.caso-especial {
+    width: 100%;
+    margin: 55px auto 80px;
+    text-align: center;
+}
+
+.caso-especial-contenido {
+    width: min(92%, 950px);
+    margin: 0 auto;
+}
+
+.caso-especial-contenido h2 {
+    color: #4CB8B5;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.caso-especial-contenido > p {
+    margin-bottom: 25px;
+}
+
+
+.caso-especial-imagen {
+    position: relative;
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.caso-especial-imagen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.12);
+
+}
+
+.boton-caso-especial {
+    position: absolute !important;
+    display: block !important;
+    left: 50% !important;
+    bottom: 7.5% !important;
+    transform: translateX(-50%) !important;
+    width: 42%;
+    padding: 13px 10px;
+    box-sizing: border-box;
+    background: #4CB8B5 !important;
+    color: white !important;
+    text-decoration: none !important;
+    text-align: center;
+    border: 2px solid white;
+    border-radius: 35px;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0,0,0,.2);
+    z-index: 5;
+}
+
+.boton-caso-especial:hover {
+    background: #39A5A2 !important;
+    transform: translate(-50%, -3px) !important;
+}
+
+@media (max-width: 600px) {
+    .caso-especial-contenido h2 {
+        font-size: 22px;
+    }
+
+    .boton-caso-especial {
+        width: 55%;
+        padding: 9px 5px;
+        font-size: 12px;
+    }
+}
+/* Ajuste para que el título Sobre Crisillo Studio quede visible */
+
+
+html {
+    scroll-padding-top: 110px;
+    scroll-behavior: smooth;
+}
+#caso-harry-potter {
+    scroll-margin-top: 110px;
+}
+
+#catalogo,
+#sobre,
+#noticias {
+    scroll-margin-top: 110px;
+}
+
+
+/* Ajustes finales para móvil */
+@media (max-width: 600px) {
+
+    /* Reducir espacio entre Historias y Catálogo */
+    .hero {
+        padding-bottom: 20px;
+    }
+
+    .catalogo {
+        padding-top: 25px;
+        padding-bottom: 0;
+    }
+
+    /* Reducir espacio entre Harry Potter y Sobre */
+    .caso-especial {
+        margin: 20px auto 0;
+        padding: 15px 0 0;
+    }
+
+    .sobre {
+        padding-top: 20px;
+        padding-bottom: 25px;
+    }
+
+    /* Reducir espacio entre Sobre y Noticias */
+    .noticias {
+        padding-top: 25px;
+    }
+
+        /* Ajustar botón de Harry Potter */
+   .caso-especial-imagen a {
+    width: 65% !important;
+    bottom: 3% !important;
+    max-width: none;
+    padding: 8px 8px !important;
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+    /* Mostrar la portada del libro en móvil */
+    .hero-expediente-contenido {
+        flex-direction: column;
+    }
+
+    .hero-expediente-libro {
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        margin-top: 25px;
+    }
+
+    .hero-expediente-libro img {
+        display: block;
+        width: 85%;
+        max-width: 320px;
+        height: auto;
+    }
+
+}
+
+/* Subir el contenido de los capítulos Harry Potter en móvil */
+@media (max-width: 600px) {
+    body:has(.investigacion) {
+        padding-top: 20px !important;
+    }
+
+    .investigacion {
+        margin-top: 10px !important;
+    }
+}
+
+/* Subir el contenido de los capítulos Harry Potter en ordenador */
+@media (min-width: 601px) {
+    body:has(.investigacion) {
+        padding-top: 20px !important;
+    }
+
+    .investigacion {
+        margin-top: 10px !important;
+    }
+}
+
+/* Imagen de portada entre el subtítulo y el título */
+.hero-imagen-movil {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .hero-imagen {
+        display: none !important;
+    }
+
+    .hero-imagen-movil {
+        display: flex;
+        justify-content: center;
+        margin: 20px auto 25px;
+        width: 100%;
+    }
+
+    .hero-imagen-movil img {
+        display: block;
+        width: 85%;
+        max-width: 320px;
+        height: auto;
+        border-radius: 18px;
+    }
+}

@@ -1,0 +1,271 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 6: Divina Justicia | Crisillo Studio</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+  padding-top: 100px;
+}
+
+header {
+  display: none;
+}
+
+main > h1,
+main > p {
+  display: none;
+}
+
+.investigacion {
+  width: min(92%, 650px);
+  margin: 35px auto;
+  text-align: center;
+}
+
+.investigacion h2 {
+  margin-top: 25px;
+}
+
+.portada {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 25px auto 0;
+}
+
+.portada-original {
+  display: block;
+  height: min(75vh, 750px);
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.ampliacion {
+  position: absolute;
+  width: 27.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+  background-repeat: no-repeat;
+  opacity: 0;
+}
+
+.lupa {
+  position: absolute;
+  width: 55%;
+  left: -22%;
+  top: 86%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 3;
+  transform: scaleX(-1);
+  transition: left 1.8s ease, top 1.8s ease;
+  touch-action: manipulation;
+}
+
+.lupa img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lupa:focus-visible {
+  outline: 3px solid #40b5b5;
+}
+
+.portada.encontrada .ampliacion {
+  opacity: 1;
+}
+
+.pista {
+  max-width: 650px;
+  scroll-margin-top: 190px;
+  margin: 80px auto 30px;
+  padding: 22px;
+  background: white;
+  border-left: 4px solid #40b5b5;
+  line-height: 1.7;
+  text-align: left;
+  white-space: pre-line;
+  box-shadow: 0 5px 20px #0000000c;
+}
+
+.pista[hidden] {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .investigacion {
+    width: 96%;
+  }
+
+  .lupa {
+    width: 55%;
+  }
+}
+
+.volver-expediente {
+  top: 12px;
+  left: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="contenedor">
+  <a href="index.html" class="logo">
+    <img src="img/logo.png" alt="Crisillo Studio">
+  </a>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="index.html#catalogo">Catálogo</a></li>
+      <li><a href="caso-harry-potter-galeria.html">Caso Harry Potter</a></li>
+      <li><a href="index.html#sobre">Sobre</a></li>
+      <li><a href="index.html#noticias">Noticias</a></li>
+    </ul>
+  </nav>
+</div>
+</header>
+
+<a href="caso-harry-potter-galeria.html" class="volver-expediente">← Volver a los capítulos</a>
+
+<main>
+  <h1>CASO HARRY POTTER</h1>
+  <p>CRISILLO STUDIO · INVESTIGACIÓN ESPECIAL</p>
+
+  <section class="investigacion">
+    <h2>Capítulo 6: Divina Justicia</h2>
+
+    <p>¿Preparado para investigar? ¡Pulsa la lupa y descubre el secreto!</p>
+
+    <div class="portada" id="portada">
+      <img class="portada-original"
+           id="imagenPortada"
+           src="img/portada6.png"
+           alt="Portada del capítulo 6">
+
+      <div class="ampliacion" id="ampliacion"></div>
+
+      <button class="lupa" id="lupa" aria-label="Buscar la pista">
+        <img src="img/lupa.png" alt="">
+      </button>
+    </div>
+
+    <div class="pista" id="pista" hidden>
+      <h2>Las Ranas de Chocolate</h2>
+
+      ¡En el mundo mágico hasta los dulces tienen vida propia! Las Ranas de Chocolate son uno de los caprichos favoritos de los magos y no son unas chocolatinas cualquiera: están encantadas para moverse y, si no tienes cuidado, ¡pueden salir saltando antes de que les des el primer mordisco!
+
+      Pero eso no es todo. Cada cajita incluye una tarjeta coleccionable con el retrato de una bruja o un mago famoso. Y lo más curioso es que las imágenes también tienen magia: sus personajes se mueven y pueden desaparecer de la tarjeta para visitar otras.
+
+      Entre las figuras que puedes encontrar están grandes nombres de la historia mágica, como Merlín, los fundadores de Hogwarts o el mismísimo Albus Dumbledore. ¡Casi nada para una simple chocolatina!
+
+      Un pequeño dulce para los buenos… ¡y un pequeño castigo para los más traviesos!
+    </div>
+  </section>
+</main>
+
+<script>
+const lupa = document.getElementById("lupa");
+const portada = document.getElementById("portada");
+const imagen = document.getElementById("imagenPortada");
+const ampliacion = document.getElementById("ampliacion");
+const pista = document.getElementById("pista");
+
+let animacion = false;
+let textoMostrado = false;
+let fase = 0;
+
+function colocarAmpliacion() {
+  const caja = portada.getBoundingClientRect();
+  const ancho = caja.width;
+  const rect = lupa.getBoundingClientRect();
+
+  const centroX = rect.left - caja.left + rect.width * (848 / 1308);
+  const centroY = rect.top - caja.top + rect.width * (360 / 1308);
+  const diametro = ancho * 0.275;
+
+  ampliacion.style.left = (centroX - diametro / 2) + "px";
+  ampliacion.style.top = (centroY - diametro / 2) + "px";
+  ampliacion.style.backgroundImage = `url("${imagen.src}")`;
+  ampliacion.style.backgroundSize = `${ancho * 2}px auto`;
+  ampliacion.style.backgroundPosition =
+    `${diametro / 2 - centroX * 2}px ${diametro / 2 - centroY * 2}px`;
+}
+
+function seguirLupa() {
+  colocarAmpliacion();
+
+  if (animacion) {
+    requestAnimationFrame(seguirLupa);
+  }
+}
+
+function iniciarRecorrido() {
+  if (animacion) return;
+
+  animacion = true;
+  portada.classList.add("encontrada");
+
+  // La animación hará todo el recorrido seguido.
+  lupa.style.transition = "none";
+  seguirLupa();
+
+  const movimiento = lupa.animate([
+  { left: "-22%", top: "86%", easing: "ease-in" },
+  { left: "49%", top: "40%" },
+  { left: "53%", top: "35%" },
+  { left: "51%", top: "25%" },
+  { left: "47%", top: "9%", easing: "ease-out" }
+], {
+  duration: 5200,
+  easing: "linear",
+  fill: "forwards"
+});
+
+  movimiento.onfinish = function() {
+    movimiento.commitStyles();
+    movimiento.cancel();
+
+    animacion = false;
+    colocarAmpliacion();
+
+    if (!textoMostrado) {
+      textoMostrado = true;
+
+      setTimeout(() => {
+        pista.hidden = false;
+        pista.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }, 700);
+    }
+  };
+}
+
+lupa.addEventListener("click", iniciarRecorrido);
+
+imagen.addEventListener("load", colocarAmpliacion);
+window.addEventListener("resize", colocarAmpliacion);
+
+colocarAmpliacion();
+</script>
+
+</body>
+</html>

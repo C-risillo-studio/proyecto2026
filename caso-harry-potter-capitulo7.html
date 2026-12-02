@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 7: Final feliz | Crisillo Studio</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+  padding-top: 100px;
+}
+
+header {
+  display: none;
+}
+
+main > h1,
+main > p {
+  display: none;
+}
+
+.volver-expediente {
+  top: 15px;
+}
+
+.investigacion {
+  width: min(92%, 650px);
+  margin: 35px auto;
+  text-align: center;
+}
+
+.investigacion h2 {
+  margin-top: 25px;
+}
+
+.portada {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 25px auto 0;
+}
+
+.portada-original {
+  display: block;
+  height: min(75vh, 750px);
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.ampliacion {
+  position: absolute;
+  width: 27.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+  background-repeat: no-repeat;
+  opacity: 0;
+}
+
+.lupa {
+  position: absolute;
+  width: 55%;
+  left: -22%;
+  top: 86%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 3;
+  transform: scaleX(-1);
+  transition: left 1.8s ease, top 1.8s ease;
+  touch-action: manipulation;
+}
+
+.lupa img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lupa:focus-visible {
+  outline: 3px solid #40b5b5;
+}
+
+.portada.encontrada .ampliacion {
+  opacity: 1;
+}
+
+.pista {
+  max-width: 650px;
+  scroll-margin-top: 190px;
+  margin: 80px auto 30px;
+  padding: 22px;
+  background: white;
+  border-left: 4px solid #40b5b5;
+  line-height: 1.7;
+  text-align: left;
+  white-space: pre-line;
+  box-shadow: 0 5px 20px #0000000c;
+}
+
+.pista[hidden] {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .investigacion {
+    width: 96%;
+  }
+
+  .lupa {
+    width: 55%;
+  }
+}
+
+.volver-expediente {
+  top: 12px;
+  left: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="contenedor">
+  <a href="index.html" class="logo">
+    <img src="img/logo.png" alt="Crisillo Studio">
+  </a>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="index.html#catalogo">Catálogo</a></li>
+      <li><a href="caso-harry-potter-galeria.html">Caso Harry Potter</a></li>
+      <li><a href="index.html#sobre">Sobre</a></li>
+      <li><a href="index.html#noticias">Noticias</a></li>
+    </ul>
+  </nav>
+</div>
+</header>
+
+<a href="caso-harry-potter-galeria.html" class="volver-expediente">← Volver a los capítulos</a>
+
+<main>
+  <h1>CASO HARRY POTTER</h1>
+  <p>CRISILLO STUDIO · INVESTIGACIÓN ESPECIAL</p>
+
+  <section class="investigacion">
+    <h2>Capítulo 7: Final feliz</h2>
+
+    <p>¿Preparado para investigar? ¡Pulsa la lupa y descubre el secreto!</p>
+
+    <div class="portada" id="portada">
+      <img class="portada-original"
+           id="imagenPortada"
+           src="img/portada7.png"
+           alt="Portada del capítulo 7">
+
+      <div class="ampliacion" id="ampliacion"></div>
+
+      <button class="lupa" id="lupa" aria-label="Buscar la pista">
+        <img src="img/lupa.png" alt="">
+      </button>
+    </div>
+
+    <div class="pista" id="pista" hidden>
+      <h2>La Snitch Dorada</h2>
+
+      En el mundo mágico hay una pelota muy especial que puede decidir el destino de todo un partido: ¡la Snitch Dorada! Es la pelota más pequeña del Quidditch, tiene el tamaño de una nuez, es de color dorado y cuenta con unas pequeñas alas plateadas que le permiten volar a toda velocidad. ¡Atrapar una no es precisamente tarea fácil!
+
+      El trabajo de encontrarla y atraparla corresponde al Buscador. Cuando lo consigue, su equipo suma 150 puntos y el partido termina. Pero hay una curiosidad todavía más sorprendente: las Snitches tienen una especie de memoria mágica y recuerdan a la primera persona que las toca. Por eso, quienes las fabrican deben llevar guantes para no dejar su huella antes de tiempo.
+
+      Y para poner el broche de oro a nuestra historia, hemos escondido esta pequeña joya mágica en el collar de Ursu. En el Quidditch, atrapar la Snitch Dorada significa que el partido ha terminado… ¡Y parece que la nuestra también ha llegado a su final! Una última captura para cerrar esta aventura con un final feliz.
+    </div>
+  </section>
+</main>
+
+<script>
+const lupa = document.getElementById("lupa");
+const portada = document.getElementById("portada");
+const imagen = document.getElementById("imagenPortada");
+const ampliacion = document.getElementById("ampliacion");
+const pista = document.getElementById("pista");
+
+let animacion = false;
+let textoMostrado = false;
+let enDestino = false;
+
+function colocarAmpliacion() {
+  const caja = portada.getBoundingClientRect();
+  const ancho = caja.width;
+  const rect = lupa.getBoundingClientRect();
+
+  const centroX = rect.left - caja.left + rect.width * (848 / 1308);
+  const centroY = rect.top - caja.top + rect.width * (360 / 1308);
+  const diametro = ancho * 0.275;
+
+  ampliacion.style.left = (centroX - diametro / 2) + "px";
+  ampliacion.style.top = (centroY - diametro / 2) + "px";
+  ampliacion.style.backgroundImage = `url("${imagen.src}")`;
+  ampliacion.style.backgroundSize = `${ancho * 2}px auto`;
+  ampliacion.style.backgroundPosition =
+    `${diametro / 2 - centroX * 2}px ${diametro / 2 - centroY * 2}px`;
+}
+
+function seguirLupa() {
+  colocarAmpliacion();
+  if (animacion) requestAnimationFrame(seguirLupa);
+}
+
+function moverLupa(destino) {
+  animacion = true;
+  seguirLupa();
+
+  if (destino === "pista") {
+    lupa.style.left = "24%";
+    lupa.style.top = "28%";
+  } else {
+    lupa.style.left = "-22%";
+    lupa.style.top = "86%";
+  }
+}
+
+lupa.addEventListener("click", () => {
+  if (animacion) return;
+
+  if (!enDestino) {
+    enDestino = true;
+    portada.classList.add("encontrada");
+    moverLupa("pista");
+  } else {
+    enDestino = false;
+    moverLupa("inicio");
+  }
+});
+
+lupa.addEventListener("transitionend", function llegada(e) {
+  if (e.propertyName !== "top") return;
+
+  animacion = false;
+  colocarAmpliacion();
+
+  if (enDestino && !textoMostrado) {
+    textoMostrado = true;
+
+    setTimeout(() => {
+      pista.hidden = false;
+      pista.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }, 700);
+  }
+});
+
+imagen.addEventListener("load", colocarAmpliacion);
+window.addEventListener("resize", colocarAmpliacion);
+
+colocarAmpliacion();
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los capítulos | Crisillo Studio</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+  padding-top: 220px;
+}
+
+.galeria-caso {
+  width: min(92%, 1100px);
+  margin: 30px auto 70px;
+  text-align: center;
+}
+
+.galeria-caso h1 {
+  margin-bottom: 10px;
+}
+
+.introduccion {
+  margin-bottom: 40px;
+}
+
+.capitulos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.capitulo {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,.08);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.capitulo:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.14);
+}
+
+.capitulo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+}
+
+.capitulo-info {
+  padding: 17px 12px 20px;
+}
+
+.capitulo-info h2 {
+  font-size: 17px;
+  margin: 0 0 8px;
+  color: #40b5b5;
+}
+
+.capitulo-info p {
+  margin: 0;
+  font-size: 13px;
+  color: #888;
+}
+
+.capitulo a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (max-width: 800px) {
+  .capitulos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
+  .capitulos {
+    gap: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="contenedor">
+    <a href="index.html" class="logo">
+      <img src="img/logo.png" alt="Crisillo Studio">
+    </a>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#catalogo">Catálogo</a></li>
+        <li><a href="caso-harry-potter-galeria.html">Caso Harry Potter</a></li>
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="index.html#noticias">Noticias</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<a href="index.html#caso-harry-potter" class="volver-expediente">
+  ← Volver al catálogo
+</a>
+
+<main class="galeria-caso">
+
+  <h1>El caso Harry Potter</h1>
+
+  <p class="introduccion">
+    Siete capítulos. Una investigación. Una aventura mágica.
+  </p>
+
+  <div class="capitulos">
+
+    <article class="capitulo">
+      <a href="caso-harry-potter.html">
+        <img src="img/portada1.png" alt="Portada capítulo 1">
+        <div class="capitulo-info">
+          <h2>Capítulo 1</h2>
+          <p>La llegada a casa</p>
+        </div>
+      </a>
+    </article>
+
+    <article class="capitulo">
+      <a href="caso-harry-potter-capitulo2.html">
+        <img src="img/portada2.png" alt="Portada capítulo 2">
+        <div class="capitulo-info">
+          <h2>Capítulo 2</h2>
+          <p>Primeras sospechas</p>
+        </div>
+      </a>
+    </article>
+
+    <article class="capitulo">
+      <a href="caso-harry-potter-capitulo3.html">
+        <img src="img/portada3.png" alt="Portada capítulo 3">
+        <div class="capitulo-info">
+          <h2>Capítulo 3</h2>
+          <p>Misión imposible</p>
+        </div>
+      </a>
+    </article>
+
+    <article class="capitulo">
+      <a href="caso-harry-potter-capitulo4.html">
+        <img src="img/portada4.png" alt="Portada capítulo 4">
+        <div class="capitulo-info">
+          <h2>Capítulo 4</h2>
+          <p>La habitación de los hechos</p>
+        </div>
+      </a>
+    </article>
+
+    <article class="capitulo">
+      <a href="caso-harry-potter-capitulo5.html">
+        <img src="img/portada5.png" alt="Portada capítulo 5">
+        <div class="capitulo-info">
+          <h2>Capítulo 5</h2>
+          <p>En busca de los fugitivos</p>
+        </div>
+      </a>
+    </article>
+
+    <article class="capitulo">
+      <a href="caso-harry-potter-capitulo6.html">
+        <img src="img/portada6.png" alt="Portada capítulo 6">
+        <div class="capitulo-info">
+          <h2>Capítulo 6</h2>
+          <p>El castigo</p>
+        </div>
+      </a>
+    </article>
+
+    <article class="capitulo">
+      <a href="caso-harry-potter-capitulo7.html">
+        <img src="img/portada7.png" alt="Portada capítulo 7">
+        <div class="capitulo-info">
+          <h2>Capítulo 7</h2>
+          <p>Final feliz</p>
+        </div>
+      </a>
+    </article>
+
+  </div>
+</main>
+
+</body>
+</html>
