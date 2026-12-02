@@ -1463,3 +1463,10 @@ html {
         border-radius: 18px;
     }
 }
+
+/* Ajustar botón volver al catálogo en la galería Harry Potter */
+@media (max-width: 768px) {
+    body:has(.galeria-caso) .volver-expediente {
+        top: 190px !important;
+    }
+}
