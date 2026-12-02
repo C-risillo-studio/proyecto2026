@@ -185,13 +185,11 @@ nav{
 }
 
 nav ul{
-
     display:flex;
-
     gap:34px;
-
     align-items:center;
-
+    flex-wrap:wrap;
+    justify-content:center;
 }
 
 nav a{
